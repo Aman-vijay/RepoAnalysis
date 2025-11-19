@@ -1,0 +1,65 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+.Spotlight-V100
+.Trashes
+Icon?
+
+# Build Artifacts
+build/
+dist/
+bin/
+obj/
+*.o
+*.lo
+*.la
+*.al
+*.pyc
+*.pyo
+*.swp
+*.swo
+*.bak
+*.orig
+*.rej
+*.log
+*.diff
+*.patch
+*.tmp
+*.temp
+*.junk
+
+# Dependencies
+node_modules/
+jspm_packages/
+web_modules/
+
+# IDE/Editor Specific Files
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+.c9/
+
+# Package Manager Files
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Test/Coverage reports
+coverage/
+.nyc_output/
+
+# Editor backup files
+*~
+.#*
+
+data/*
