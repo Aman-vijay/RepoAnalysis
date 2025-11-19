@@ -7,6 +7,7 @@ import { fetchRepos, fetchRepoFile } from "./src/github.js";
 import { analyzeProject } from "./src/analysis.js";
 import { rankProjects, filterProjects, getUniqueDomains, getUniqueTech } from "./src/portfolio.js";
 import { reviewProject } from "./src/review.js";
+import { chatWithAgent } from "./src/agent.js";
 
 const DATA_FILE = "portfolio_data.json";
 
@@ -92,6 +93,7 @@ async function main() {
         message: "What would you like to do?",
         choices: [
           "📊 Analyze/Update GitHub Data",
+          "🤖 Chat with AI Agent",
           "🏆 Show Top Projects",
           "🔍 Filter by Domain",
           "🛠️  Filter by Tech Stack",
@@ -108,6 +110,54 @@ async function main() {
 
     if (action.includes("Analyze/Update")) {
       projects = await analyzeRepos(projects);
+    }
+
+    if (action.includes("Chat with AI Agent")) {
+      console.log(chalk.bold.blue("\n🤖 AI Agent Chat\n"));
+      console.log(chalk.gray("Type 'exit' to return to main menu\n"));
+      
+      const conversationHistory = [];
+      
+      while (true) {
+        const { userMessage } = await inquirer.prompt([
+          {
+            type: "input",
+            name: "userMessage",
+            message: "You:",
+          },
+        ]);
+        
+        if (userMessage.toLowerCase() === "exit") {
+          console.log(chalk.yellow("\nExiting chat...\n"));
+          break;
+        }
+        
+        conversationHistory.push({
+          role: "user",
+          content: userMessage
+        });
+        
+        const spinner = ora("Agent is thinking...").start();
+        try {
+          const response = await chatWithAgent(conversationHistory);
+          spinner.stop();
+          
+          console.log(chalk.bold.green("\nAgent:"), response.message);
+          
+          if (response.toolsUsed && response.toolsUsed.length > 0) {
+            console.log(chalk.gray(`\n[Tools used: ${response.toolsUsed.join(", ")}]`));
+          }
+          console.log();
+          
+          conversationHistory.push({
+            role: "assistant",
+            content: response.message
+          });
+        } catch (error) {
+          spinner.fail("Error communicating with agent");
+          console.error(error.message);
+        }
+      }
     }
 
     if (action.includes("Force Refresh")) {
